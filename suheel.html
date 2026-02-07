@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pookie</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #a7b1eb;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+        }
+
+        #container {
+            padding: 20px;
+        }
+
+        h1 {
+            color: #d64633;
+            font-size: 2.5rem;
+        }
+
+        .buttons {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        #yesBtn {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.2s ease;
+        }
+
+        #noBtn {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        img {
+            width: 200px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <img id="displayImg" src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExanNibGJncTVma2Rpa3RvODcxd3Z1NHJwdjh5Zm50aGFnOHV0NWE5eiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/TSpM3iivfaVfH5zjAC/giphy.gif" alt="Cute Cat">
+        
+        <h1 id="question">HAPPY BIRTHDAY RA ERRI POOKIE &#x1F346. Gift kavali ah?</h1>
+
+        <div class="buttons">
+            <button id="yesBtn" onclick="celebrate()">No</button>
+            <button id="noBtn" onclick="makeYesBigger()">Yes</button>
+        </div>
+    </div>
+
+    <script>
+        let yesSize = 1.2;
+        let noClickCount = 0;
+        
+        const messages = [
+            "No", 
+            "Are you sure?Fkr", 
+            "Really sure??,Mofo", 
+            "Think again!pashi randa", 
+            "Last chance!,Suni pook sununda", 
+            "i Dont think so, lanja", 
+            "Are you gay"
+        ];
+
+        function makeYesBigger() {
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            
+            // Increase size
+            yesSize += 0.5;
+            yesBtn.style.fontSize = yesSize + "rem";
+            yesBtn.style.padding = (15 + (noClickCount * 10)) + "px " + (30 + (noClickCount * 20)) + "px";
+            
+            // Change "No" text to be funny
+            noClickCount++;
+            if (noClickCount < messages.length) {
+                noBtn.innerText = messages[noClickCount];
+            } else {
+                noBtn.innerText = "I AM GAY!";
+            }
+        }
+
+        function celebrate() {
+            document.getElementById('question').innerText = "Yay! Your gay. NOW BEND";
+            document.querySelector('.buttons').style.display = 'none';
+            document.getElementById('displayImg').src = "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHIxbnV5cG1vYWc0ZXpzZjF1OXFwNmQ2amRmc3g5cmI2ZnBlcm1qeiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/kg6NNQ5xluQ70bVTpd/giphy.gif" ;
+        }
+    </script>
+</body>
+</html>
